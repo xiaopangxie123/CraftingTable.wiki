@@ -48,10 +48,11 @@
 | v13 | AI 判断临时便签停留时间设置 `ai_ttl_enabled` |
 | v14 | `files.child_count` 文件夹内部文件数量；文件夹拖出方式 `folder_drag_mode` |
 | v15 | `files.source_mtime` 源文件修改时间基线，用于检测外部修改 |
+| v16 | `notes.pinned` 便签置顶标记 |
 
 主要表：
 
-- `notes`：永久便签（标题、正文、标签、分类、时间戳）。
+- `notes`：永久便签（标题、正文、标签、分类、置顶标记、时间戳）。
 - `files`：文件索引（名称、源路径、大小、是否目录、文件夹内部文件数量、源文件修改时间、导入时间）。
 - `clipboard`：剪贴板文本与哈希。
 - `macros`：自定义宏与动作 JSON。
