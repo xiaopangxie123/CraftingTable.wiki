@@ -12,7 +12,7 @@
 - [剪贴板历史](Feature-Clipboard)
 - [自定义功能与宏](Feature-Actions)
 - [AI 整理](Feature-AI)
-- [局域网分享](Feature-Share)
+- [文件分享](Feature-Share)
 - [关机保护、习惯统计与设置](Feature-System)
 
 **开发者**
