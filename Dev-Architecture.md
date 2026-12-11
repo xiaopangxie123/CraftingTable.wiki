@@ -6,6 +6,10 @@
 - `src/features/*` 与 Rust `commands/*` 基本一一对应，降低跨层查找成本。
 - `src/lib/api.ts` 统一封装 `invoke`，`src/lib/types.ts` 维护前后端共享结构。
 - 主窗口是无边框、透明、置顶、右侧停靠窗口；面板呼出时直接显示，不做渐显或位移动画。
+- 四个主界面用 `<Transition :name="viewTransition" mode="out-in">` 包住 `KeepAlive` 缓存的视图组件；`AppShell` 依据 Tab 顺序设置 `view-forward` / `view-backward`，切换时按方向左右滑动并淡入淡出（160ms），不改变缓存与状态。
+- 便签 ↔ 剪贴板互转（推入剪贴板 / 存为便签）由 `ui` store 的 `viewFx = 'jump'` 标记，切换时改用 `view-jump`（放大模糊 + 强调色光晕扫过），标记读完即清空；剪贴板页通过 `clipboardPulse` 刷新并高亮最新条目。设置面板的分类切换同样用 `<Transition mode="out-in">` 包住以 `settingsCategory` 为 key 的内容容器，方向由分类顺序决定（`settings-forward` / `settings-backward`），与主界面时长一致。
+- 便签置顶不做列表重排过渡（跨分组会重建 DOM），而是用 FLIP：操作前记录各行 `getBoundingClientRect().top`，`nextTick` 后用 WAAPI 从旧位移到新位（280ms），被置顶行临时提高层级以便滑过其他行；`prefers-reduced-motion` 时整个 FLIP 跳过。整行列表由 `<TransitionGroup name="note-row">` 包裹，删除时该行脱离文档流淡出左移、其余行通过 `-move` 平滑补位。
+- 行 / 卡片 / 确认条 / 错误条 / 对话框的入场动画统一定义在 `src/styles.css` 末尾（`fade-row-in`、`slide-down-in`、`overlay-fade-in`、`dialog-pop-in`），组件只在自己的选择器里加 `animation`，不额外改模板；系统开启「减少动态效果」时由 `prefers-reduced-motion` 统一关闭。
 
 ## Rust 后端
 
