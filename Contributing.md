@@ -43,7 +43,7 @@ CraftingTable/
 │   └── stores/                # Pinia：ui / settings / notes
 ├── src-tauri/
 │   ├── src/
-│   │   ├── commands/          # window / notes / files / clipboard / quick_actions / settings / storage / autostart / ai / macros / share / shutdown / dragdrop / habit
+│   │   ├── commands/          # window / notes / files / clipboard / quick_actions / settings / storage / autostart / ai / ocr / macros / share / shutdown / dragdrop / habit
 │   │   ├── services/          # 剪贴板监听、边缘悬停与预览轮询
 │   │   ├── db.rs              # SQLite 迁移与访问（user_version=11）
 │   │   ├── i18n.rs            # 后端文案语言状态
@@ -151,6 +151,7 @@ npm run lint
 ### AI、宏与分享
 
 18. 配置 AI 端点与模型，测试连接；对便签点击「AI 整理」，确认标签、分类、合并与升华建议仅在勾选确认后应用；应用后列表显示分类和 `#标签`，相同分类归入同一分组。
+   - OCR：在设置中启用并配置视觉模型端点、模型与 Key；点击「识图」选择本地图片，确认识别文字自动写入一条新的临时便签；关闭 OCR 后再次点击「识图」，确认提示先启用且不发起请求。
 19. 新建宏并录制快捷键，添加「写临时便签」动作；重启后按快捷键，确认临时列表出现新便签。
 20. 勾选文件点「分享所选」，在同网段另一设备打开链接：开启「仅可下载一次」时再次访问失效；关闭后可重复下载；开启「永久有效」时不会自动过期。
 21. 点击单个文件行的分享按钮，确认该文件获得独立链接，且原有分享链接仍可用。

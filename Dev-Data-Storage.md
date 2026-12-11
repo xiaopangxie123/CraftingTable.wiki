@@ -75,6 +75,10 @@
 | `ai_endpoint` | 空 | OpenAI 兼容接口地址，如 `https://api.openai.com/v1` |
 | `ai_model` | 空 | 模型名，如 `gpt-4o-mini` |
 | `ai_api_key` | 空 | API Key；留空表示端点无需鉴权 |
+| `ocr_enabled` | `false` | 云端 OCR 总开关 |
+| `ocr_endpoint` | 空 | OCR 视觉模型接口地址（OpenAI 兼容），如 `https://api.openai.com/v1` |
+| `ocr_model` | 空 | OCR 视觉模型名，如 `gpt-4o-mini` |
+| `ocr_api_key` | 空 | OCR 接口 API Key；留空表示端点无需鉴权 |
 | `share_port` | `8787` | 局域网分享端口，范围 1024–65535 |
 | `share_ttl_minutes` | `30` | 批量分享默认有效期，范围 1–1440 分钟；单文件分享可单独指定 |
 | `share_one_time` | `true` | 分享链接是否仅可下载一次 |
