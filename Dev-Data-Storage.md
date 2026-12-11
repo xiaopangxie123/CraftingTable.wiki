@@ -75,6 +75,7 @@
 | `ai_endpoint` | 空 | OpenAI 兼容接口地址，如 `https://api.openai.com/v1` |
 | `ai_model` | 空 | 模型名，如 `gpt-4o-mini` |
 | `ai_api_key` | 空 | API Key；留空表示端点无需鉴权 |
+| `ai_ttl_enabled` | `false` | AI 推荐临时便签停留时间开关，默认关闭以节省 Token |
 | `ocr_enabled` | `false` | 云端 OCR 总开关 |
 | `ocr_endpoint` | 空 | OCR 视觉模型接口地址（OpenAI 兼容），如 `https://api.openai.com/v1` |
 | `ocr_model` | 空 | OCR 视觉模型名，如 `gpt-4o-mini` |
