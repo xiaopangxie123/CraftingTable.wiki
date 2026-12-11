@@ -29,7 +29,7 @@
 
 ## 数据库迁移
 
-数据库默认位于 `%APPDATA%\com.craftingtable.app\craftingtable.db`，可在设置中迁移到其他目录。使用 `PRAGMA user_version` 顺序迁移，当前版本为 **11**。
+数据库默认位于 `%APPDATA%\com.craftingtable.app\craftingtable.db`，可在设置中迁移到其他目录。使用 `PRAGMA user_version` 顺序迁移，当前版本为 **15**。
 
 | 版本 | 变更 |
 | --- | --- |
@@ -44,11 +44,15 @@
 | v9 | 触发区垂直偏移 `edge_zone_offset_percent`、界面缩放 `ui_scale_percent` |
 | v10 | 主题强调色设置 `accent_color` |
 | v11 | 界面语言设置 `language` |
+| v12 | 自动检查更新设置 `update_check_enabled` |
+| v13 | AI 判断临时便签停留时间设置 `ai_ttl_enabled` |
+| v14 | `files.child_count` 文件夹内部文件数量；文件夹拖出方式 `folder_drag_mode` |
+| v15 | `files.source_mtime` 源文件修改时间基线，用于检测外部修改 |
 
 主要表：
 
 - `notes`：永久便签（标题、正文、标签、分类、时间戳）。
-- `files`：文件索引（名称、源路径、大小、是否目录、导入时间）。
+- `files`：文件索引（名称、源路径、大小、是否目录、文件夹内部文件数量、源文件修改时间、导入时间）。
 - `clipboard`：剪贴板文本与哈希。
 - `macros`：自定义宏与动作 JSON。
 - `quick_actions`：自定义功能按钮。
@@ -92,3 +96,4 @@
 | `ui_scale_percent` | `100` | 主窗口与触发区缩放，范围 80–140（%）；同步缩放窗口尺寸与界面内容 |
 | `habit_stats_enabled` | `false` | 本地习惯统计总开关 |
 | `habit_hint_enabled` | `true` | 使用习惯提示开关 |
+| `folder_drag_mode` | `zip` | 文件夹拖出方式：`zip` 用 7z.dll 现场打包 / `structure` 保持原结构复制 |

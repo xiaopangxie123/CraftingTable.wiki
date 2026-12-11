@@ -29,9 +29,11 @@
 
 ## 文件中转
 
-- 拖入只保存 `original_path` 索引，`stored_path` 与源文件保持一致，不复制内容。
+- 拖入只保存 `original_path` 索引，`stored_path` 与源文件保持一致，不复制内容；文件夹导入时递归统计 `child_count`，面板展示内部文件数量。
 - 拖出通过 `@crabnebula/tauri-plugin-drag` 读取源文件；Shift 拖出为剪切，成功后删除索引。
+- 文件夹拖出默认走 `prepare_drag_path`：调用 `services/sevenzip.rs` 用随包的 `7z.dll`（运行时 `CreateObject` 动态加载，手写 `IOutArchive` / `IArchiveUpdateCallback` / `ISequentialOutStream` COM 接口）打包到数据库目录的 `drag-zip\`，拖出的是生成的 zip；设置 `folder_drag_mode = structure` 时直接返回源文件夹路径。
 - 删除 / 清空只移除索引；会话内备份到 `trash\`，支持 `Ctrl+Z` 撤销。
+- 前端每 3 秒调用 `check_file_sources`：普通文件对比 `source_mtime` 得出「已更新 / 已丢失」，文件夹递归刷新 `child_count`；打开或拖出文件时刷新基线。
 
 ## 文件分享
 
