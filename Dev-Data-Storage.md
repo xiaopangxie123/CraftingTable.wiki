@@ -49,6 +49,7 @@
 | v14 | `files.child_count` 文件夹内部文件数量；文件夹拖出方式 `folder_drag_mode` |
 | v15 | `files.source_mtime` 源文件修改时间基线，用于检测外部修改 |
 | v16 | `notes.pinned` 便签置顶标记 |
+| v17 | `receive_enabled` 收取开关默认值（关闭） |
 
 主要表：
 
