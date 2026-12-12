@@ -2,6 +2,9 @@
 
 CraftingTable 是一个常驻后台的 Windows 桌面「临时工作台」：把临时便签、文件中转、剪贴板历史、自定义功能和局域网分享收进同一个轻量面板。一次快捷键或一次拖拽即可呼出，用完即走，需要长期保留时再显式保存。
 
+> **你的工作空间，存在于一切操作之间。**
+> *Your workspace, between everything.*
+
 - 当前版本：**1.2.0**
 - [下载最新版本](https://github.com/xiaopangxie123/CraftingTable/releases)
 - [更新日志](https://github.com/xiaopangxie123/CraftingTable/blob/main/CHANGELOG.md)
