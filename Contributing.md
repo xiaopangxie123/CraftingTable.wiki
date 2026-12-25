@@ -43,7 +43,7 @@ CraftingTable/
 │   └── stores/                # Pinia：ui / settings / notes
 ├── src-tauri/
 │   ├── src/
-│   │   ├── commands/          # window / notes / files / clipboard / quick_actions / settings / storage / autostart / ai / ocr / macros / share / shutdown / dragdrop / habit / welcome
+│   │   ├── commands/          # window / notes / files / clipboard / quick_actions / settings / storage / autostart / ai / ocr / images / macros / share / shutdown / dragdrop / habit / welcome
 │   │   ├── services/          # 剪贴板监听、边缘悬停与预览轮询、7z.dll 打包（sevenzip.rs）
 │   │   ├── db.rs              # SQLite 迁移与访问（user_version=15）
 │   │   ├── i18n.rs            # 后端文案语言状态

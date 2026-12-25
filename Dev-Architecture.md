@@ -66,7 +66,16 @@
 
 ## 云端 OCR
 
-- 实现在 `commands/ocr.rs`，仅在用户点击「识图」时读取所选本地图片，并转换为 `data:<mime>;base64,...` 的 `image_url` 发送。
+- 实现在 `commands/ocr.rs`，仅在用户点击「识图」或在便签列表按 `Ctrl+V` 时读取图片，并转换为 `data:<mime>;base64,...` 的 `image_url` 发送。
+- `ocr_image` 读取本地文件；`ocr_clipboard_image` 通过 arboard 读取剪贴板图片并编码为 PNG，两者复用同一请求与错误处理逻辑。
 - 复用 OpenAI 兼容 Chat Completions 接口；请求超时 45 秒，单图上限 10 MB，仅接受 PNG / JPG / WEBP / GIF / BMP。
 - 配置在进入异步请求前读取并释放数据库锁；图片不写入数据目录、不入库，识别结果由前端写入临时便签。
 - 401 / 403、404、413、429、超时与非法响应均返回可读错误并写日志；日志不记录 Base64 图片内容。
+
+## 便签图片
+
+- 实现在 `commands/images.rs`：`save_image_data` 保存粘贴事件传入的 data URL，`save_clipboard_image` 通过 arboard 读取剪贴板图片并编码为 PNG；两者都写入数据目录 `images/` 并返回 `images/<文件名>` 相对路径。剪贴板图片读取逻辑由 `clipboard_image_png` 与云端 OCR 共用。
+- 前端在编辑区 `Ctrl+V` 时检查 `paste` 事件里的图片文件（剪贴板同时有文本时走普通粘贴）；右键菜单「粘贴」在剪贴板没有文本时通过 `registerPasteHandler` 交给便签页调用 `save_clipboard_image`。两者都在光标处插入 `![image](images/xxx.png)`。
+- 预览渲染后由前端把 `images/<单层文件名>` 的相对 `src` 改写为 `convertFileSrc(数据目录/images/<文件名>)`；启动时通过 `asset_protocol_scope().allow_directory` 放行当前 `images` 目录，并限制文件名不得包含路径分隔符。
+- 迁移数据目录时递归复制 `images` 目录；选择删除旧数据时旧图片目录登记到下次启动清理（清理逻辑支持整目录删除）。
+- `commands/storage.rs` 的 `delete_app_data` 支持删除数据库 / 图片 / 全部：删除数据库时先关闭连接并删除库文件（含 `-wal` / `-shm`），随后由前端触发重启重新建库；删除图片只清空 `images` 目录内容并保留目录本身。
