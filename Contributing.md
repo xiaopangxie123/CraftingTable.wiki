@@ -43,7 +43,7 @@ CraftingTable/
 │   └── stores/                # Pinia：ui / settings / notes
 ├── src-tauri/
 │   ├── src/
-│   │   ├── commands/          # window / notes / files / clipboard / quick_actions / settings / storage / autostart / ai / ocr / macros / share / shutdown / dragdrop / habit
+│   │   ├── commands/          # window / notes / files / clipboard / quick_actions / settings / storage / autostart / ai / ocr / macros / share / shutdown / dragdrop / habit / welcome
 │   │   ├── services/          # 剪贴板监听、边缘悬停与预览轮询、7z.dll 打包（sevenzip.rs）
 │   │   ├── db.rs              # SQLite 迁移与访问（user_version=15）
 │   │   ├── i18n.rs            # 后端文案语言状态
@@ -74,7 +74,8 @@ CraftingTable/
 | share | `start_share`、`stop_share_file`、`stop_share`、`get_share_status` |
 | quick_actions | `list_quick_actions`、`create_quick_action`、`update_quick_action`、`delete_quick_action`、`run_quick_action` |
 | habit | `record_habit_view`、`get_habit_summary`、`clear_habit_stats` |
-| window | `toggle_main_window`、`hide_main_window`、`pin_main_window`、`update_shortcut` |
+| window | `toggle_main_window`、`show_main_window`、`hide_main_window`、`pin_main_window`、`update_shortcut` |
+| welcome | `take_first_launch`、`open_readme` |
 
 ## 开发与构建
 

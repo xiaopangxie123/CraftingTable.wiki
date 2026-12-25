@@ -5,7 +5,7 @@ CraftingTable 是一个常驻后台的 Windows 桌面「临时工作台」：把
 > **你的工作空间，存在于一切操作之间。**
 > *Your workspace, between everything.*
 
-- 当前版本：**1.2.0**
+- 当前版本：**1.2.1**
 - [下载最新版本](https://github.com/xiaopangxie123/CraftingTable/releases)
 - [更新日志](https://github.com/xiaopangxie123/CraftingTable/blob/main/CHANGELOG.md)
 - 平台：Windows 10 1809+ / Windows 11
