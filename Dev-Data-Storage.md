@@ -23,7 +23,7 @@
 ## 隐私
 
 - 默认不发起任何对外网络请求。
-- AI 仅在用户显式触发时，把所选便签正文或文件名发送到用户配置的端点；不发送其他本地数据。API Key 以明文保存在本地 SQLite，请自行评估设备安全。
+- AI 仅在用户显式触发时，把所选便签正文或文件名发送到用户配置的端点；不发送其他本地数据。API Key 与收取访问密码以明文保存在本地 SQLite，请自行评估设备安全。
 - 文件分享只在本机启动 HTTP 服务；默认生成局域网链接，配置公网地址后仅替换链接前缀，下载仍由本机提供，不经过第三方服务器。
 - 剪贴板监听只读取文本内容；内容仅写入本地数据库。
 - 习惯数据只存本地 SQLite，不上传、不联网。
@@ -31,7 +31,7 @@
 
 ## 数据库迁移
 
-数据库默认位于 `%APPDATA%\com.craftingtable.app\craftingtable.db`，可在设置中迁移到其他目录。使用 `PRAGMA user_version` 顺序迁移，当前版本为 **18**。
+数据库默认位于 `%APPDATA%\com.craftingtable.app\craftingtable.db`，可在设置中迁移到其他目录。使用 `PRAGMA user_version` 顺序迁移，当前版本为 **19**。
 
 | 版本 | 变更 |
 | --- | --- |
@@ -53,6 +53,7 @@
 | v16 | `notes.pinned` 便签置顶标记 |
 | v17 | `receive_enabled` 收取开关默认值（关闭） |
 | v18 | `receive_port` 收取服务端口默认值（8788） |
+| v19 | `receive_password_enabled` / `receive_password` 收取密码保护默认值（关闭、空） |
 
 主要表：
 
@@ -91,6 +92,8 @@
 | `ocr_api_key` | 空 | OCR 接口 API Key；留空表示端点无需鉴权 |
 | `share_port` | `8787` | 文件分享端口，范围 1024–65535 |
 | `receive_port` | `8788` | 收取服务端口，范围 1024–65535；修改后立即重启收取服务 |
+| `receive_password_enabled` | `false` | 收取页面密码保护开关；开启时密码不能为空 |
+| `receive_password` | 空 | 收取页面访问密码，最长 128 字符；修改后立即生效 |
 | `share_ttl_minutes` | `30` | 批量分享默认有效期，范围 1–1440 分钟；单文件分享可单独指定 |
 | `share_one_time` | `true` | 分享链接是否仅可下载一次 |
 | `share_permanent` | `false` | 分享是否永久有效 |
