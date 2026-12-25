@@ -31,7 +31,7 @@
 
 ## 数据库迁移
 
-数据库默认位于 `%APPDATA%\com.craftingtable.app\craftingtable.db`，可在设置中迁移到其他目录。使用 `PRAGMA user_version` 顺序迁移，当前版本为 **15**。
+数据库默认位于 `%APPDATA%\com.craftingtable.app\craftingtable.db`，可在设置中迁移到其他目录。使用 `PRAGMA user_version` 顺序迁移，当前版本为 **18**。
 
 | 版本 | 变更 |
 | --- | --- |
@@ -52,6 +52,7 @@
 | v15 | `files.source_mtime` 源文件修改时间基线，用于检测外部修改 |
 | v16 | `notes.pinned` 便签置顶标记 |
 | v17 | `receive_enabled` 收取开关默认值（关闭） |
+| v18 | `receive_port` 收取服务端口默认值（8788） |
 
 主要表：
 
@@ -89,6 +90,7 @@
 | `ocr_model` | 空 | OCR 视觉模型名，如 `gpt-4o-mini` |
 | `ocr_api_key` | 空 | OCR 接口 API Key；留空表示端点无需鉴权 |
 | `share_port` | `8787` | 文件分享端口，范围 1024–65535 |
+| `receive_port` | `8788` | 收取服务端口，范围 1024–65535；修改后立即重启收取服务 |
 | `share_ttl_minutes` | `30` | 批量分享默认有效期，范围 1–1440 分钟；单文件分享可单独指定 |
 | `share_one_time` | `true` | 分享链接是否仅可下载一次 |
 | `share_permanent` | `false` | 分享是否永久有效 |
